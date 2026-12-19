@@ -1,0 +1,85 @@
+{
+  "name": "pila-studio",
+  "version": "1.0.0",
+  "description": "Minimalist Pushdown Automaton studio, formal simulator, and verified AI assistant",
+  "author": "Pila Studio Contributors",
+  "license": "MIT",
+  "desktopName": "pila-studio.desktop",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build:renderer": "vite build",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build": "npm run build:renderer && npm run build:electron",
+    "start": "npm run build && electron .",
+    "test": "vitest run",
+    "pack:dir": "npm run build && electron-builder --dir -c.electronDist=node_modules/electron/dist",
+    "pack:linux:tar": "npm run build && electron-builder --linux tar.gz -c.electronDist=node_modules/electron/dist",
+    "pack:linux": "npm run build && electron-builder --linux AppImage -c.electronDist=node_modules/electron/dist",
+    "pack:win": "npm run build && electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.pilastudio.app",
+    "productName": "Pila Studio",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "build/**/*",
+      "package.json"
+    ],
+    "fileAssociations": [
+      {
+        "ext": "jff",
+        "name": "Pushdown Automaton File",
+        "role": "Editor"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": false
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "executableName": "pila-studio",
+      "syncDesktopName": true,
+      "synopsis": "Pushdown Automaton simulator and verified AI studio",
+      "target": [
+        "AppImage",
+        "tar.gz"
+      ],
+      "category": "Education"
+    },
+    "appImage": {
+      "artifactName": "Pila-Studio-${arch}.AppImage"
+    },
+    "portable": {
+      "artifactName": "Pila-Studio-Portable.exe"
+    }
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^35.1.5",
+    "electron-builder": "^26.0.12",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0",
+    "vitest": "^3.0.8"
+  }
+}
